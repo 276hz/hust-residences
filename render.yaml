@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: hust-alumni-residences
+    runtime: node
+    plan: starter
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20.18.0
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
+      - key: NEXT_PUBLIC_CONTACT_ENDPOINT
+        value: /api/contact
+      - key: NEXT_PUBLIC_HOTLINE
+        sync: false
+      - key: NEXT_PUBLIC_EMAIL
+        sync: false

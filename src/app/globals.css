@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-ivory: 247 244 238;
+  --color-ivory-deep: 239 234 224;
+  --color-charcoal: 33 31 28;
+  --color-charcoal-soft: 74 70 63;
+  --color-gold: 176 141 87;
+  --color-gold-light: 212 180 131;
+  --color-bronze: 124 90 52;
+  --color-line: 225 218 203;
+  --color-success: 47 104 68;
+  --color-warning: 184 134 11;
+  --color-error: 178 58 47;
+  --color-surface: 255 255 255;
+}
+
+.dark {
+  --color-ivory: 20 18 15;
+  --color-ivory-deep: 29 26 21;
+  --color-charcoal: 243 239 228;
+  --color-charcoal-soft: 201 193 174;
+  --color-gold: 201 164 106;
+  --color-gold-light: 226 197 150;
+  --color-bronze: 169 125 76;
+  --color-line: 48 43 34;
+  --color-success: 88 168 122;
+  --color-warning: 214 168 74;
+  --color-error: 214 111 98;
+  --color-surface: 26 23 19;
+}
+
+@layer base {
+  * {
+    @apply border-line;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ivory text-charcoal font-body antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  ::selection {
+    @apply bg-gold/25 text-charcoal;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--color-gold));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-luxe {
+    @apply mx-auto w-full max-w-container px-gutter;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-eyebrow text-bronze;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold tracking-wide transition-all duration-base ease-luxe;
+  }
+
+  .btn-primary {
+    @apply btn bg-charcoal text-ivory hover:bg-bronze;
+  }
+
+  .btn-outline {
+    @apply btn border border-charcoal/20 text-charcoal hover:border-charcoal hover:bg-charcoal hover:text-ivory;
+  }
+
+  .btn-gold {
+    @apply btn bg-gold text-charcoal hover:bg-gold-light;
+  }
+
+  .card-luxe {
+    @apply rounded-lg border border-line bg-surface shadow-soft transition-shadow duration-base ease-luxe hover:shadow-elevated;
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-charcoal focus:px-4 focus:py-2 focus:text-ivory;
+  }
+}
